@@ -1,0 +1,43 @@
+name: qp2p-vm-booster
+version: 0.1.0
+
+product:
+  summary: "QEMU UI with auto-boot and optional peer-to-peer acceleration"
+  user_flow:
+    - select_iso
+    - name_vm
+    - create_and_boot
+
+defaults:
+  cpu_policy: "host_cores_div_2_min_2"
+  ram_policy: "max(4GiB, host_ram*0.25) with upper guard"
+  disk: "64GiB qcow2"
+  boot: "uefi_if_supported"
+
+p2p:
+  mode: "assist_only_default"
+  peer_selection:
+    uptime_weight: 0.30
+    latency_inverse_weight: 0.25
+    historical_success_weight: 0.25
+    bandwidth_weight: 0.10
+    stability_weight: 0.10
+  required_controls:
+    - signed_identities
+    - encrypted_control_plane
+    - sandboxed_workers
+    - explicit_opt_in_for_resource_contribution
+
+api:
+  - method: POST
+    path: /vms
+    description: "Create VM from ISO and boot immediately"
+  - method: GET
+    path: /vms/:id
+    description: "Fetch VM and boost status"
+  - method: POST
+    path: /vms/:id/boost/enable
+    description: "Enable boost for VM"
+  - method: GET
+    path: /peers/recommended
+    description: "Return popular/reliable peers"
