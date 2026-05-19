@@ -1,0 +1,13 @@
+{
+  "name": "qp2p-electron",
+  "version": "0.1.0",
+  "description": "QP2P VM Booster Electron app",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "lint": "node -e \"console.log('no lint configured')\""
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}
