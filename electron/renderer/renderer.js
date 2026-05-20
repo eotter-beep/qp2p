@@ -8,6 +8,7 @@ const activity = document.getElementById('activity');
 const vmSelect = document.getElementById('vmSelect');
 const refreshVms = document.getElementById('refreshVms');
 const bootExistingBtn = document.getElementById('bootExistingBtn');
+const legacyMode = document.getElementById('legacyMode');
 
 function log(msg) { activity.textContent = `[${new Date().toISOString()}] ${msg}\n` + activity.textContent; }
 
@@ -38,7 +39,7 @@ refreshPeers.onclick = async () => {
 createBtn.onclick = async () => {
   if (!vmName.value.trim() || !isoPath.value.trim()) return log('Name and ISO path are required.');
   log(`Booting new VM ${vmName.value.trim()}...`);
-  const r = await window.qp2p.createVm({ name: vmName.value.trim(), iso: isoPath.value.trim() });
+  const r = await window.qp2p.createVm({ name: vmName.value.trim(), iso: isoPath.value.trim(), legacy: !!legacyMode.checked });
   log(`create-vm exit code: ${r.code}`);
   if (r.stdout) log(r.stdout.trim());
   if (r.stderr) log(`ERR: ${r.stderr.trim()}`);

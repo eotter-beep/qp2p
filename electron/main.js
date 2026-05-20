@@ -37,7 +37,11 @@ ipcMain.handle('pick-iso', async () => {
 
 ipcMain.handle('list-peers', async () => runPython(['p2p_vm_booster.py', 'peers', '--limit', '10']));
 ipcMain.handle('list-vms', async () => runPython(['p2p_vm_booster.py', 'list', '--json']));
-ipcMain.handle('create-vm', async (_evt, payload) => runPython(['p2p_vm_booster.py', 'create', '--name', payload.name, '--iso', payload.iso]));
+ipcMain.handle('create-vm', async (_evt, payload) => {
+  const args = ['p2p_vm_booster.py', 'create', '--name', payload.name, '--iso', payload.iso];
+  if (payload.legacy) args.push('--legacy');
+  return runPython(args);
+});
 ipcMain.handle('boot-vm', async (_evt, payload) => runPython(['p2p_vm_booster.py', 'boot', '--vm-id', payload.vm_id]));
 
 function runPython(args) {

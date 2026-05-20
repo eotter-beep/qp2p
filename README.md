@@ -49,3 +49,18 @@ If the feed is temporarily unavailable, cached peers are used.
 - `python3 p2p_vm_booster.py list --json`
 - `python3 p2p_vm_booster.py boot --vm-id ...`
 - `python3 p2p_vm_booster.py peers`
+
+
+### Important accuracy note
+P2P in this app is real for network assist signaling, peer selection, and off-box coordination, but it does **not** hot-merge remote CPU/RAM into a running VM.
+For older guest OS compatibility, use **Legacy compatibility mode** when creating a VM.
+
+
+## Peer hardware sharing mode
+
+This build adds a **peer hardware sharing profile**:
+- It computes peer capacity credit from popular peers.
+- It mutates VM boot hardware profile (`vCPU`/`RAM`) locally using bounded scaling for stability (including older VMs).
+- It writes a shared manifest into `~/.qp2p/vms/<vm_id>/peer_share/manifest.json` and exposes it to the guest via `virtfs` mount tag `peer_share`.
+
+This is real hardware profile mutation at boot-time driven by peer data, while still avoiding unsafe direct remote RAM/CPU mapping.
