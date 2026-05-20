@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QP2P Electron</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container py-4">
+    <div class="mb-4">
+      <h1 class="display-6 fw-bold">QP2P VM Booster</h1>
+      <p class="text-secondary mb-0">Install → Open app → Type VM name → Click Boot. Also boot existing VMs.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <div class="card shadow-sm glass">
+          <div class="card-body">
+            <h5 class="card-title">Create New VM</h5>
+            <div class="mb-2">
+              <label class="form-label">VM Name</label>
+              <input id="vmName" class="form-control" placeholder="Ubuntu Dev" />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">ISO Path</label>
+              <div class="input-group">
+                <input id="isoPath" class="form-control" placeholder="/path/to/image.iso" />
+                <button id="pickBtn" class="btn btn-outline-light">Browse</button>
+              </div>
+            </div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="legacyMode"><label class="form-check-label" for="legacyMode">Legacy compatibility mode (older VMs)</label></div>
+            <button id="createBtn" class="btn btn-primary w-100">Boot New VM</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card shadow-sm glass">
+          <div class="card-body">
+            <h5 class="card-title">Boot Existing VM</h5>
+            <div class="mb-2">
+              <label class="form-label">Saved VMs</label>
+              <select id="vmSelect" class="form-select"></select>
+            </div>
+            <div class="d-grid gap-2">
+              <button id="refreshVms" class="btn btn-outline-info">Refresh VM List</button>
+              <button id="bootExistingBtn" class="btn btn-success">Boot Selected VM</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+      <div class="col-lg-6">
+        <div class="card glass"><div class="card-body">
+          <h5 class="card-title">Peers</h5>
+          <button id="refreshPeers" class="btn btn-outline-info btn-sm mb-2">Refresh</button>
+          <pre id="peersOut"></pre>
+        </div></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card glass"><div class="card-body">
+          <h5 class="card-title">Activity</h5>
+          <pre id="activity"></pre>
+        </div></div>
+      </div>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

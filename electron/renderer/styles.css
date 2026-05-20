@@ -1,0 +1,8 @@
+body { background: radial-gradient(circle at top, #1a244a 0%, #0b1020 50%, #090d1a 100%); color:#e9edff; }
+.glass { background: rgba(18, 26, 49, .86); border:1px solid #2a3f74; border-radius: 14px; }
+.form-control,.form-select { background:#0d1530; color:#e9edff; border:1px solid #2b3f75; }
+.form-control::placeholder { color:#92a3d8; }
+.form-control:focus,.form-select:focus { background:#0d1530; color:#fff; border-color:#6ea2ff; box-shadow:0 0 0 .2rem rgba(110,162,255,.2); }
+.btn-primary { background:#4f86ff; border-color:#4f86ff; }
+pre { background:#0d1733; border:1px solid #243767; border-radius:10px; padding:10px; min-height:210px; white-space:pre-wrap; color:#dce7ff; }
+.text-secondary { color:#aeb8e1 !important; }
